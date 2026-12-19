@@ -16,7 +16,7 @@ if (page === "courses") {
     const term = search.value.trim().toLowerCase();
     const filtered = courses.filter(c => (category==="all" || c.category===category) && (c.name+c.description).toLowerCase().includes(term));
     grid.innerHTML = filtered.length ? filtered.map(c => `
-      <article class="course-card"><img src="${c.image}" alt="${c.name} at Aarohan Academy" loading="lazy"><div class="course-body">
+      <article class="course-card"><img src="${c.image}" alt="${c.name} in an Indian educational environment" loading="lazy" referrerpolicy="no-referrer"><div class="course-body">
       <span class="course-tag">${c.category}</span><h3>${c.name}</h3><p>${c.description}</p><div class="course-meta"><span>${c.duration}</span><span>${c.mode}</span></div>
       <div class="course-price">${formatCurrency(c.discount)} / month</div><div class="course-actions"><a class="btn btn-secondary" href="course-details.html?id=${c.id}">Details</a><a class="btn btn-primary" href="enrollment.html?course=${c.id}">Enroll</a></div></div></article>`).join("") : `<div class="empty-state">No courses match your search.</div>`;
   };
@@ -40,7 +40,7 @@ if (page === "course-detail") {
   const target = document.querySelector("#course-detail");
   if (!c) { target.innerHTML = `<div class="empty-state"><h2>Course not found</h2><a class="btn btn-primary" href="courses.html">Browse courses</a></div>`; }
   else target.innerHTML = `
-    <div><img class="detail-cover" src="${c.image}" alt="${c.name} Indian classroom"><div class="detail-content"><span class="course-tag">${c.category}</span><h1>${c.name}</h1><p>${c.description}</p>
+    <div><img class="detail-cover" src="${c.image}" alt="${c.name} in an Indian classroom" referrerpolicy="no-referrer"><div class="detail-content"><span class="course-tag">${c.category}</span><h1>${c.name}</h1><p>${c.description}</p>
     <h2>What you will learn</h2><ul class="check-list">${c.curriculum.map(x=>`<li>${x}</li>`).join("")}</ul><h2>Course highlights</h2><ul class="check-list">${c.highlights.map(x=>`<li>${x}</li>`).join("")}</ul>
     <h2>Frequently asked questions</h2><p><b>Can I switch to online mode?</b><br>Mode options are demonstration data and can be configured by admin.</p><p><b>Is the fee confirmed?</b><br>No. All fees and course details are editable demo content.</p></div></div>
     <aside class="detail-card"><span class="course-tag">${c.mode}</span><div class="price">${formatCurrency(c.discount)}<small>/month</small></div><p>Original fee: <del>${formatCurrency(c.fee)}</del></p><div class="detail-facts"><div class="fact"><small>Duration</small><b>${c.duration}</b></div><div class="fact"><small>Batch</small><b>${c.batch}</b></div><div class="fact"><small>Seats</small><b>${c.seats} available</b></div><div class="fact"><small>Timing</small><b>Demo schedule</b></div></div><a class="btn btn-primary btn-block" href="enrollment.html?course=${c.id}">Enroll Now</a><a class="btn btn-secondary btn-block" href="contact.html">Ask a question</a></aside>`;

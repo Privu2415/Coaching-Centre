@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Aarohan Academy image fallback</title>
+  <desc id="desc">A warm white and royal blue educational placeholder</desc>
+  <rect width="1200" height="800" fill="#EAF3FC"/>
+  <circle cx="950" cy="150" r="210" fill="#DCE6F0"/>
+  <rect x="410" y="230" width="380" height="270" rx="36" fill="#174A8B"/>
+  <path d="M485 340h230v24H485zm0 66h160v24H485z" fill="#FFFEFA"/>
+  <path d="M600 165l180 92-180 92-180-92z" fill="#F2A93B"/>
+  <path d="M600 349v115" stroke="#174A8B" stroke-width="22" stroke-linecap="round"/>
+  <text x="600" y="610" text-anchor="middle" fill="#172B45" font-family="Arial,sans-serif" font-size="48" font-weight="700">Aarohan Academy</text>
+  <text x="600" y="660" text-anchor="middle" fill="#718096" font-family="Arial,sans-serif" font-size="24">Indian learning, thoughtfully designed</text>
+</svg>

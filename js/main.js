@@ -2,6 +2,19 @@ import { initData, Storage } from "./storage.js";
 
 initData();
 
+const fallbackImage = "assets/images/image-fallback.svg";
+function applyImageFallback(image) {
+  if (image.dataset.fallbackApplied || image.src.endsWith(fallbackImage)) return;
+  image.dataset.fallbackApplied = "true";
+  image.src = fallbackImage;
+}
+document.addEventListener("error", event => {
+  if (event.target instanceof HTMLImageElement) applyImageFallback(event.target);
+}, true);
+document.querySelectorAll("img").forEach(image => {
+  if (image.complete && image.naturalWidth === 0) applyImageFallback(image);
+});
+
 const menu = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".main-nav");
 menu?.addEventListener("click", () => {
@@ -54,7 +67,7 @@ if (document.body.dataset.page === "home") {
   const grid = document.querySelector("#featured-courses");
   grid.innerHTML = courses.map(c => `
     <article class="course-card reveal">
-      <img src="${c.image}" alt="${c.name} Indian students learning" loading="lazy">
+      <img src="${c.image}" alt="${c.name} with Indian students" loading="lazy" referrerpolicy="no-referrer">
       <div class="course-body"><span class="course-tag">${c.category}</span><h3>${c.name}</h3><p>${c.description}</p>
       <div class="course-meta"><span>${c.duration}</span><span>${c.mode}</span></div><div class="course-price">${formatCurrency(c.discount)} / month</div>
       <div class="course-actions"><a class="btn btn-secondary" href="course-details.html?id=${c.id}">Details</a><a class="btn btn-primary" href="enrollment.html?course=${c.id}">Enroll</a></div></div>
