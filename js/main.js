@@ -2,6 +2,42 @@ import { initData, Storage } from "./storage.js";
 
 initData();
 
+function renderSharedNavigation() {
+  const header = document.querySelector("#site-header");
+  if (!header) return;
+  const page = document.body.dataset.page;
+  const active = page === "home" ? "home" : page === "courses" || page === "course-detail" ? "courses" : page === "contact" ? "contact" : page === "enrollment" ? "enrollment" : "";
+  const navItem = (name, href, key, extra = "") => `<a href="${href}" class="${active === key ? "active" : ""} ${extra}">${name}</a>`;
+  header.innerHTML = `
+    <div class="nav-utility">
+      <div class="container nav-utility-inner">
+        <span><b>Admissions open</b> · Limited seats in current batches</span>
+        <div><a href="tel:+919876543210">Call: +91 98765 43210</a><a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer">WhatsApp enquiry</a></div>
+      </div>
+    </div>
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Aarohan Academy home"><img class="brand-logo" src="assets/logo/aarohan-logo.svg" alt="Aarohan Academy"></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
+        <div class="nav-links">
+          ${navItem("Home","index.html","home")}
+          ${navItem("Courses","courses.html","courses")}
+          ${navItem("About","index.html#about","about")}
+          ${navItem("Faculty","index.html#faculty","faculty")}
+          ${navItem("Results","index.html#results","results")}
+          ${navItem("Contact","contact.html","contact")}
+        </div>
+        <div class="nav-actions">
+          ${active === "enrollment" ? navItem("Dashboard","dashboard.html","enrollment","nav-login") : navItem("Login","auth.html?mode=login","login","nav-login")}
+          ${active !== "enrollment" ? navItem("Register","auth.html?mode=register","register","nav-register") : ""}
+          ${navItem(active === "enrollment" ? "Browse courses" : "Enroll Now", active === "enrollment" ? "courses.html" : "courses.html", "enroll", "btn btn-primary nav-cta")}
+        </div>
+      </nav>
+    </div>`;
+}
+
+renderSharedNavigation();
+
 function renderSharedFooter() {
   const footer = document.querySelector("#site-footer");
   if (!footer) return;
@@ -67,10 +103,18 @@ document.querySelectorAll("img").forEach(image => {
 
 const menu = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".main-nav");
-menu?.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
+const setMenu = open => {
+  if (!menu || !nav) return;
+  nav.classList.toggle("open", open);
+  menu.classList.toggle("open", open);
   menu.setAttribute("aria-expanded", String(open));
+  menu.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
   document.body.classList.toggle("menu-open", open);
+};
+menu?.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") setMenu(false);
 });
 
 const observer = new IntersectionObserver(entries => entries.forEach(e => {
