@@ -1,5 +1,53 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Courses | Aarohan Academy</title><link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head>
 <body data-page="courses"><header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><img class="brand-logo" src="assets/logo/aarohan-logo.svg" alt="Aarohan Academy"></a><button class="menu-toggle" aria-label="Open menu"><span></span><span></span><span></span></button><nav class="main-nav"><a href="index.html">Home</a><a href="index.html#about">About</a><a href="courses.html" class="active">Courses</a><a href="index.html#faculty">Faculty</a><a href="index.html#results">Results</a><a href="contact.html">Contact</a><a href="auth.html?mode=login" class="nav-login">Login</a><a href="auth.html?mode=register" class="nav-register">Register</a><a href="courses.html" class="btn btn-primary nav-cta">Enroll Now</a></nav></div></header>
-<main><section class="page-hero"><div class="container"><span class="eyebrow">Course catalogue</span><h1>Choose a learning path</h1><p>Explore editable demonstration programmes across school learning, competitive exams, nursing and creative development.</p></div></section>
-<section class="section"><div class="container"><div class="search-box"><input id="course-search" type="search" placeholder="Search courses..." aria-label="Search courses"></div><div class="filter-bar" id="course-filters"></div><div id="course-grid" class="course-grid"></div></div></section></main>
+<main>
+  <section class="courses-hero" aria-label="Featured programmes">
+    <div class="container">
+      <div class="course-carousel" id="course-carousel" aria-roledescription="carousel" aria-label="Aarohan Academy programmes">
+        <div class="course-carousel-track">
+          <article class="course-slide active" data-slide="0" aria-hidden="false">
+            <div class="course-slide-copy"><span class="eyebrow">Building Strong Foundations for Brighter Futures</span><h1>Learning That Inspires Young Minds.</h1><p>Personalized education from Pre-KG to Class XII, designed to build confidence, curiosity and strong academic foundations.</p><a class="btn btn-primary btn-lg" href="courses.html?category=school">Explore School Courses</a></div>
+            <div class="course-slide-poster"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Training_Teacher_%26_Students.jpg?width=1600" alt="Indian school children learning with their teacher" fetchpriority="high" referrerpolicy="no-referrer"><span>School Education</span></div>
+          </article>
+          <article class="course-slide" data-slide="1" aria-hidden="true">
+            <div class="course-slide-copy"><span class="eyebrow">Your Engineering Dreams Deserve the Right Preparation</span><h1>Prepare Today. Achieve Tomorrow.</h1><p>Strengthen your Physics, Chemistry and Mathematics concepts with structured preparation, regular assessments and expert guidance.</p><a class="btn btn-primary btn-lg" href="courses.html?category=competitive">Explore JEE Courses</a></div>
+            <div class="course-slide-poster"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Classroom_in_East_Sikkim%2C_India_%283848315549%29.jpg?width=1600" alt="Indian students studying Mathematics and Physics" loading="lazy" referrerpolicy="no-referrer"><span>IIT JEE Preparation</span></div>
+          </article>
+          <article class="course-slide" data-slide="2" aria-hidden="true">
+            <div class="course-slide-copy"><span class="eyebrow">Every Great Doctor Begins with a Dream</span><h1>Your Medical Journey Starts Here.</h1><p>Build strong Biology, Physics and Chemistry concepts through focused learning, regular practice and personalized mentoring.</p><a class="btn btn-primary btn-lg" href="courses.html?category=competitive">Explore NEET Courses</a></div>
+            <div class="course-slide-poster"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Students_of_Pacific_World_School.jpg?width=1600" alt="Indian NEET aspirants studying Biology" loading="lazy" referrerpolicy="no-referrer"><span>NEET Preparation</span></div>
+          </article>
+          <article class="course-slide" data-slide="3" aria-hidden="true">
+            <div class="course-slide-copy"><span class="eyebrow">Skills That Prepare You for Life</span><h1>Learn. Communicate. Grow.</h1><p>Develop communication, confidence, personality and professional skills through practical learning.</p><a class="btn btn-primary btn-lg" href="courses.html?category=professional">Explore Programmes</a></div>
+            <div class="course-slide-poster"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/FIEM_Campus_2.png?width=1600" alt="Indian students participating in a communication skills classroom" loading="lazy" referrerpolicy="no-referrer"><span>Professional Development</span></div>
+          </article>
+          <article class="course-slide" data-slide="4" aria-hidden="true">
+            <div class="course-slide-copy"><span class="eyebrow">Build a Career Dedicated to Caring for Others</span><h1>Your Nursing Career Begins Here.</h1><p>Prepare for nursing entrance examinations and develop a strong foundation for your healthcare career.</p><a class="btn btn-primary btn-lg" href="courses.html?category=nursing">Explore Nursing Courses</a></div>
+            <div class="course-slide-poster"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/The_newly_inducted_nursing_cadets_at_the_lamp_lighting_ceremony_of_the_4th_Batch_of_BSc_%28H%29_Nursing_Students%2C_College_of_Nursing%2C_in_New_Delhi_on_October_27%2C_2017.jpg?width=1600" alt="Indian nursing students in a practical training environment" loading="lazy" referrerpolicy="no-referrer"><span>Nursing Education</span></div>
+          </article>
+        </div>
+        <button class="carousel-control carousel-prev" type="button" aria-label="Previous programme">‹</button>
+        <button class="carousel-control carousel-next" type="button" aria-label="Next programme">›</button>
+        <div class="carousel-dots" role="tablist" aria-label="Choose programme">
+          <button type="button" class="active" data-dot="0" aria-label="Show School Education" aria-selected="true"></button>
+          <button type="button" data-dot="1" aria-label="Show IIT JEE Preparation" aria-selected="false"></button>
+          <button type="button" data-dot="2" aria-label="Show NEET Preparation" aria-selected="false"></button>
+          <button type="button" data-dot="3" aria-label="Show Professional Development" aria-selected="false"></button>
+          <button type="button" data-dot="4" aria-label="Show Nursing Education" aria-selected="false"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section course-catalog-section">
+    <div class="container">
+      <div class="catalog-heading"><span class="eyebrow">Course catalogue</span><h2>Choose a learning path</h2><p>Explore programmes designed around strong concepts, regular practice and personal guidance.</p></div>
+      <div class="catalog-toolbar">
+        <div class="search-box"><label for="course-search">Search courses</label><div class="search-control"><input id="course-search" type="search" placeholder="Search by course, category or keyword..." aria-label="Search courses"><button id="clear-search" type="button" aria-label="Clear search" hidden>×</button></div></div>
+        <div class="filter-bar" id="course-filters" aria-label="Course categories"></div>
+        <div class="catalog-status"><span id="course-result-count" aria-live="polite"></span><button id="clear-filters" type="button" hidden>Clear filters</button></div>
+      </div>
+      <div id="course-grid" class="course-grid catalog-course-grid" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
 <footer id="site-footer" class="site-footer"></footer><div id="toast-region"></div><script type="module" src="js/courses.js"></script></body></html>

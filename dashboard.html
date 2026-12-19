@@ -1,2 +1,26 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard | Aarohan Academy</title><link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/dashboard.css"></head>
-<body data-page="dashboard"><div class="dashboard-shell"><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><img class="brand-logo" src="assets/logo/aarohan-logo.svg" alt="Aarohan Academy"></a><nav id="dash-nav"></nav><button id="logout" class="btn btn-secondary">Logout</button></aside><main class="dashboard-main"><header class="dash-header"><button id="sidebar-toggle" aria-label="Toggle sidebar">☰</button><div><h1 id="dash-title">Dashboard</h1><p id="dash-subtitle"></p></div><div id="dash-user"></div></header><section id="dash-content" class="dash-content"></section><footer id="site-footer" class="site-footer"></footer></main></div><div id="toast-region"></div><script type="module" src="js/dashboard.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard | Aarohan Academy</title><link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/dashboard.css?v=2"></head>
+<body data-page="dashboard">
+<div class="dashboard-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="index.html" aria-label="Aarohan Academy home"><img class="brand-logo" src="assets/logo/aarohan-logo-white.svg" alt="Aarohan Academy"></a>
+    <div class="sidebar-label">Workspace</div>
+    <nav id="dash-nav" aria-label="Dashboard navigation"></nav>
+    <div class="sidebar-help"><span>Need help?</span><p>Talk to the Aarohan support team.</p><a href="contact.html">Contact support →</a></div>
+    <button id="logout" class="btn btn-secondary">Logout</button>
+  </aside>
+  <main class="dashboard-main">
+    <header class="dash-header">
+      <div class="dash-title-wrap"><button id="sidebar-toggle" aria-label="Toggle sidebar">☰</button><div><h1 id="dash-title">Dashboard</h1><p id="dash-subtitle"></p></div></div>
+      <div class="dash-header-actions">
+        <label class="dashboard-search" for="dash-search"><span aria-hidden="true">⌕</span><input id="dash-search" type="search" placeholder="Search dashboard..." aria-label="Search dashboard"></label>
+        <div class="notification-wrap"><button id="dash-notifications" class="notification-button" type="button" aria-label="Notifications" aria-expanded="false"><span>♢</span><b id="notification-count">1</b></button><div id="dash-notification-panel" class="notification-panel" hidden></div></div>
+        <div id="dash-user"></div>
+      </div>
+    </header>
+    <section id="dash-content" class="dash-content"></section>
+    <footer id="site-footer" class="site-footer"></footer>
+  </main>
+</div>
+<div id="toast-region" aria-live="polite"></div>
+<script type="module" src="js/dashboard.js?v=2"></script>
+</body></html>

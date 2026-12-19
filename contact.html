@@ -1,3 +1,98 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact & Admission | Aarohan Academy</title><link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head>
-<body data-page="contact"><header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><img class="brand-logo" src="assets/logo/aarohan-logo.svg" alt="Aarohan Academy"></a><button class="menu-toggle" aria-label="Open menu"><span></span><span></span><span></span></button><nav class="main-nav"><a href="index.html">Home</a><a href="courses.html">Courses</a><a href="contact.html" class="active">Contact</a><a href="auth.html?mode=login" class="nav-login">Login</a><a href="auth.html?mode=register" class="btn btn-primary nav-cta">Register</a></nav></div></header>
-<main><section class="page-hero"><div class="container"><span class="eyebrow">Contact & admission</span><h1>Let's plan your next step</h1><p>Send a demo enquiry. Your details are saved only in this browser.</p></div></section><section class="section"><div class="container contact-grid"><aside class="contact-info"><h2>Academy information</h2><p>Demo details—replace with verified institute information.</p><div class="contact-item"><b>Phone</b><p>+91 98765 43210</p></div><div class="contact-item"><b>Email</b><p>hello@aarohan.example</p></div><div class="contact-item"><b>Hours</b><p>Mon–Sat · 8:00 AM–8:00 PM</p></div><div class="map">Map placeholder · Add verified Google Maps embed</div></aside><div class="form-shell"><h2>Admission enquiry</h2><form id="contact-form" novalidate><div class="form-grid"><div class="field"><label>Full name</label><input name="name" required></div><div class="field"><label>Mobile</label><input name="phone" inputmode="numeric" required></div><div class="field"><label>Email</label><input name="email" type="email" required></div><div class="field"><label>Interested course</label><select name="course" id="contact-courses"></select></div><div class="field full"><label>Message</label><textarea name="message" rows="5"></textarea></div><div class="field full"><button class="btn btn-primary btn-block" type="submit">Submit enquiry</button></div></div></form></div></div></section></main><footer id="site-footer" class="site-footer"></footer><div id="toast-region"></div><script type="module" src="js/main.js"></script><script type="module" src="js/contact.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact & Admission | Aarohan Academy</title>
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Aarohan Academy home"><img class="brand-logo" src="assets/logo/aarohan-logo.svg" alt="Aarohan Academy"></a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a><a href="courses.html">Courses</a><a href="contact.html" class="active">Contact</a><a href="auth.html?mode=login" class="nav-login">Login</a><a href="auth.html?mode=register" class="btn btn-primary nav-cta">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="contact-hero">
+      <div class="container contact-hero-grid">
+        <div class="contact-hero-copy">
+          <span class="eyebrow">Contact & admission</span>
+          <h1>Let's plan your next step.</h1>
+          <p>Speak with our counselling team, discover the right learning path and get answers to your questions.</p>
+          <div class="contact-hero-actions">
+            <a class="btn btn-accent" href="tel:+919876543210">Call counselling team</a>
+            <a class="btn btn-secondary" href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer">WhatsApp enquiry</a>
+          </div>
+        </div>
+        <div class="contact-hero-card">
+          <span>Admissions open</span>
+          <h2>Get guidance for the right course.</h2>
+          <p>Our demo counselling workflow saves enquiries only in this browser.</p>
+          <div><b>Mon–Sat</b><small>8:00 AM–8:00 PM</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-information-section">
+      <div class="container contact-info-grid">
+        <article class="contact-info-card">
+          <span class="contact-icon">⌖</span><div><small>Visit us</small><h2>Academy address</h2><p>Demo address, New Delhi, India</p><a href="https://www.google.com/maps/search/?api=1&query=New+Delhi+India" target="_blank" rel="noopener noreferrer">Get directions →</a></div>
+        </article>
+        <article class="contact-info-card">
+          <span class="contact-icon">☎</span><div><small>Call us</small><h2>+91 98765 43210</h2><p>Monday to Saturday · 8 AM–8 PM</p><a href="tel:+919876543210">Call now →</a></div>
+        </article>
+        <article class="contact-info-card">
+          <span class="contact-icon">@</span><div><small>Email us</small><h2>hello@aarohan.example</h2><p>We usually respond within one working day.</p><a href="mailto:hello@aarohan.example">Send an email →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section contact-main-section">
+      <div class="container contact-layout">
+        <div class="contact-form-panel">
+          <span class="eyebrow">Admission enquiry</span>
+          <h2>Tell us how we can help.</h2>
+          <p>Complete the form and your enquiry will be saved in this browser for this frontend demo.</p>
+          <form id="contact-form" novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="contact-name">Full name</label><input id="contact-name" name="name" autocomplete="name" placeholder="Your full name" required><small class="field-error" data-error-for="name" aria-live="polite"></small></div>
+              <div class="field"><label for="contact-phone">Mobile number</label><input id="contact-phone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" required><small class="field-error" data-error-for="phone" aria-live="polite"></small></div>
+              <div class="field"><label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><small class="field-error" data-error-for="email" aria-live="polite"></small></div>
+              <div class="field"><label for="contact-courses">Interested course</label><select id="contact-courses" name="course"></select></div>
+              <div class="field full"><label for="contact-message">How can we help?</label><textarea id="contact-message" name="message" rows="5" placeholder="Tell us about your learning goals"></textarea></div>
+              <div class="field full"><button class="btn btn-primary btn-block" type="submit">Submit admission enquiry</button></div>
+            </div>
+          </form>
+          <div id="contact-form-status" class="contact-form-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <aside class="contact-map-panel">
+          <div class="map-heading"><span class="eyebrow">Find our academy</span><h2>Our location</h2><p>Explore the demo New Delhi location below. Replace the map query with the verified institute address before launch.</p></div>
+          <div class="map-frame">
+            <iframe title="Aarohan Academy location map" src="https://www.google.com/maps?q=New%20Delhi%2C%20India&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+          <div class="map-card">
+            <span>AA</span><div><b>Aarohan Academy</b><p>Demo address · New Delhi, India</p><a href="https://www.google.com/maps/search/?api=1&query=New+Delhi+India" target="_blank" rel="noopener noreferrer">Open in Google Maps →</a></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="contact-support-strip">
+      <div class="container"><div><span>Need immediate help?</span><h2>Talk to our counselling team.</h2></div><div><a class="btn btn-primary" href="tel:+919876543210">Call now</a><a class="btn btn-secondary" href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer">WhatsApp us</a></div></div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <div id="toast-region" aria-live="polite"></div>
+  <script type="module" src="js/main.js?v=2"></script>
+  <script type="module" src="js/contact.js?v=2"></script>
+</body>
+</html>
