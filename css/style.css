@@ -105,6 +105,18 @@ html,body{overflow-x:hidden}
   .container{width:min(var(--container),calc(100% - 28px))}.brand-logo{width:180px}.site-header .brand{min-width:180px}.hero{padding:58px 0}.hero h1{font-size:2.65rem}.course-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.footer-bottom{display:block}.footer-bottom div{flex-wrap:wrap;gap:14px;margin-top:14px}.site-footer{padding:56px 0 22px}.footer-logo{width:210px}
   .auth-aside{min-height:310px;padding:26px 22px}.auth-brand .brand-logo{width:170px}.auth-copy{margin:34px 0 0}.auth-copy h1{font-size:2.35rem}.auth-copy p{font-size:.88rem}.auth-panel{padding:34px 16px}.auth-box{padding:0}.auth-heading h2{font-size:1.8rem}.auth-tabs button{font-size:.82rem;padding:11px 8px}.auth-box .form-grid{grid-template-columns:1fr}.auth-box .field.full{grid-column:auto}.auth-secondary-panel{padding:22px 18px}
 }
+
+/* Mobile homepage card grids */
+@media(max-width:900px){
+  .feature-grid,.faculty-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+}
+@media(max-width:620px){
+  .feature-grid,.faculty-grid{grid-template-columns:1fr;gap:16px}
+  .feature-card{padding:24px}
+  .faculty-card img{height:auto;aspect-ratio:4/3}
+  .faculty-card div{padding:20px}
+  .section-heading{margin-bottom:34px}
+}
 :focus-visible{outline:3px solid rgba(59,130,196,.45);outline-offset:3px}
 
 /* Premium shared navigation */
@@ -223,4 +235,32 @@ html,body{overflow-x:hidden}
   .course-slide-copy h1{font-size:2.05rem;margin:10px 0}.course-slide-copy p{font-size:.84rem;margin-bottom:16px}.course-slide-copy .btn{padding:11px 15px;font-size:.78rem}
   .course-slide-poster:after{background:linear-gradient(180deg,rgba(23,43,69,.18),rgba(23,43,69,.42) 42%,rgba(23,43,69,.94) 100%)}
   .course-slide-poster>span{display:none}.carousel-control{top:auto;bottom:18px;transform:none}
+}
+
+/* Force the homepage card grids to stay single-column on mobile.
+   These specific selectors prevent older shared grid rules from winning. */
+@media(max-width:620px){
+  #about .feature-grid,
+  #faculty .faculty-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    width:100%;
+    min-width:0;
+  }
+  #about .feature-card,
+  #faculty .faculty-card{
+    width:100%;
+    min-width:0;
+  }
+  #faculty .faculty-card img{
+    width:100%;
+    height:clamp(230px,72vw,330px);
+    aspect-ratio:auto;
+    object-fit:cover;
+  }
+  #about .feature-card h3,
+  #faculty .faculty-card h3,
+  #about .feature-card p,
+  #faculty .faculty-card p{
+    overflow-wrap:anywhere;
+  }
 }
