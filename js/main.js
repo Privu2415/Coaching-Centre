@@ -2,6 +2,56 @@ import { initData, Storage } from "./storage.js";
 
 initData();
 
+function renderSharedFooter() {
+  const footer = document.querySelector("#site-footer");
+  if (!footer) return;
+  footer.innerHTML = `
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="index.html" aria-label="Aarohan Academy home"><img class="footer-logo" src="assets/logo/aarohan-logo-white.svg" alt="Aarohan Academy"></a>
+        <p>Building Futures Through Quality Education.</p>
+        <div class="footer-social" aria-label="Social media">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div><h3>Quick links</h3><a href="index.html">Home</a><a href="index.html#about">About Us</a><a href="courses.html">Courses</a><a href="index.html#faculty">Faculty</a><a href="index.html#results">Results</a><a href="contact.html">Contact Us</a></div>
+      <div><h3>Our programmes</h3><a href="courses.html?category=school">School Education</a><a href="courses.html?category=competitive">IIT JEE Preparation</a><a href="courses.html?category=competitive">NEET Preparation</a><a href="courses.html?category=competitive">Foundation Courses</a><a href="courses.html?category=nursing">Nursing Education</a><a href="courses.html?category=professional">Professional Development</a><a href="courses.html?category=arts">Arts & Extracurriculars</a></div>
+      <div><h3>Contact information</h3><p><b>Institute address</b><br>Demo address, New Delhi</p><p><b>Call</b><br><a href="tel:+919876543210">+91 98765 43210</a></p><p><b>Email</b><br><a href="mailto:hello@aarohan.example">hello@aarohan.example</a></p><p><b>Opening hours</b><br>Mon–Sat · 8:00 AM–8:00 PM</p><a class="footer-whatsapp" href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer">WhatsApp enquiry →</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 Aarohan Academy. Demo frontend.</span><div><button type="button" data-footer-dialog="privacy">Privacy Policy</button><button type="button" data-footer-dialog="terms">Terms & Conditions</button><a href="auth.html?mode=login">Student Login</a></div></div>
+    <dialog class="footer-dialog" id="footer-legal-dialog"><div class="footer-dialog-content"><button type="button" class="footer-dialog-close" aria-label="Close">×</button><h2 id="footer-dialog-title"></h2><div id="footer-dialog-copy"></div></div></dialog>`;
+
+  const dialog = footer.querySelector("#footer-legal-dialog");
+  const title = footer.querySelector("#footer-dialog-title");
+  const copy = footer.querySelector("#footer-dialog-copy");
+  const content = {
+    privacy: {
+      title: "Privacy Policy",
+      copy: "<p>This frontend demo stores course, enrollment, enquiry and authentication data only in your browser's localStorage or sessionStorage. It does not transmit personal data to a server. A production backend must provide secure storage, consent and privacy controls.</p>"
+    },
+    terms: {
+      title: "Terms & Conditions",
+      copy: "<p>This website is a frontend demonstration. Course details, fees, faculty profiles, payments and admissions are sample content and are not verified offers. No real payment or admission is processed.</p>"
+    }
+  };
+  footer.querySelectorAll("[data-footer-dialog]").forEach(button => {
+    button.addEventListener("click", () => {
+      const item = content[button.dataset.footerDialog];
+      title.textContent = item.title;
+      copy.innerHTML = item.copy;
+      dialog.showModal();
+    });
+  });
+  footer.querySelector(".footer-dialog-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
+renderSharedFooter();
+
 const fallbackImage = "assets/images/image-fallback.svg";
 function applyImageFallback(image) {
   if (image.dataset.fallbackApplied || image.src.endsWith(fallbackImage)) return;

@@ -1,3 +1,34 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Account | Aarohan Academy</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head>
-<body data-page="auth"><main class="auth-page"><aside class="auth-aside"><a class="brand brand-light" href="index.html"><span class="brand-mark">A</span><span>Aarohan <b>Academy</b></span></a><div><span class="eyebrow">Welcome to Aarohan</span><h1>Learn with purpose.</h1><p>Explore focused learning dashboards for students, teachers and administrators in one simple demo experience.</p></div><p class="auth-aside-footer">© 2026 Aarohan Academy · Demo frontend</p></aside>
-<section class="auth-panel"><div class="auth-box"><div class="auth-tabs"><button data-mode="login" class="active">Login</button><button data-mode="register">Register</button><button data-mode="forgot">Forgot</button></div><div id="auth-form"></div><p class="auth-switch"><a href="index.html">← Back to website</a></p></div></section></main><div id="toast-region"></div><script type="module" src="js/auth.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Account | Aarohan Academy</title><link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head>
+<body data-page="auth">
+<main class="auth-page">
+  <aside class="auth-aside">
+    <img class="auth-visual-image" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Jagseer_S_Sidhu_teaching_school_students_about_Wikipedia.jpg?width=1600" alt="Indian teacher guiding school students" referrerpolicy="no-referrer">
+    <div class="auth-visual-overlay"></div>
+    <a class="brand brand-light auth-brand" href="index.html" aria-label="Aarohan Academy home"><img class="brand-logo brand-logo-white" src="assets/logo/aarohan-logo-white.svg" alt="Aarohan Academy"></a>
+    <div class="auth-copy"><span class="eyebrow">Learn with confidence</span><h1>Unlock Your Potential.</h1><p>Learn with the right guidance, build strong concepts and take the next step towards your dreams.</p></div>
+    <div class="auth-feature-cards"><div><span>01</span><b>Expert Faculty</b></div><div><span>02</span><b>Personal Mentorship</b></div><div><span>03</span><b>Academic Excellence</b></div></div>
+  </aside>
+  <section class="auth-panel">
+    <div class="auth-box">
+      <div class="auth-heading"><a class="auth-heading-brand" href="index.html"><img class="brand-logo" src="assets/logo/aarohan-logo.svg" alt="Aarohan Academy"></a><h2>Welcome to Aarohan Academy</h2><p>Your learning journey starts here.</p></div>
+      <div class="auth-tabs" id="auth-tabs"><button data-mode="login" class="active">I'm a Student</button><button data-mode="register">Create Account</button></div>
+      <div id="auth-form"></div>
+      <button class="forgot-link" id="forgot-password" type="button">Forgot Password?</button>
+      <section class="auth-secondary-panel" id="forgot-panel" hidden>
+        <h2>Reset Your Password</h2><p>Enter your email address to simulate a reset link. Actual email delivery requires backend integration.</p>
+        <form id="forgot-form" novalidate><div class="field"><label for="forgot-email">Email address</label><input id="forgot-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><small class="field-error" data-error-for="email" aria-live="polite"></small></div><button class="btn btn-primary btn-block" type="submit">Send Reset Link</button></form>
+        <button class="back-link" type="button" data-back-login>← Back to Login</button>
+      </section>
+      <section class="auth-secondary-panel" id="reset-panel" hidden>
+        <h2>Choose a New Password</h2><p>This frontend demonstration updates only the local reset flow. No real account is changed.</p>
+        <form id="reset-form" novalidate><div class="field"><label for="reset-password">New password</label><div class="password-field"><input id="reset-password" name="password" type="password" autocomplete="new-password" required><button type="button" class="password-toggle" aria-label="Show password">Show</button></div><small class="field-error" data-error-for="password" aria-live="polite"></small></div><div class="field"><label for="reset-confirm">Confirm password</label><div class="password-field"><input id="reset-confirm" name="confirm" type="password" autocomplete="new-password" required><button type="button" class="password-toggle" aria-label="Show password">Show</button></div><small class="field-error" data-error-for="confirm" aria-live="polite"></small></div><button class="btn btn-primary btn-block" type="submit">Update Demo Password</button></form>
+        <button class="back-link" type="button" data-back-login>← Back to Login</button>
+      </section>
+      <p class="auth-switch"><a href="index.html">← Back to website</a></p>
+    </div>
+  </section>
+</main>
+<footer id="site-footer" class="site-footer"></footer>
+<div id="toast-region" aria-live="polite"></div>
+<script type="module" src="js/auth.js"></script>
+</body></html>

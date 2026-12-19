@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 92" role="img" aria-labelledby="title">
+  <title id="title">Aarohan Academy white</title>
+  <rect x="4" y="8" width="76" height="76" rx="20" fill="#fff"/>
+  <path d="M15 53c9-1 17 1 25 7V35c-8-5-16-7-25-6v24Z" fill="#174A8B"/>
+  <path d="M69 53c-9-1-17 1-25 7V35c8-5 16-7 25-6v24Z" fill="#3B82C4"/>
+  <path d="M20 30c10 0 17 2 20 6 3-4 10-6 20-6" fill="none" stroke="#F2A93B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M40 59V34" stroke="#174A8B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M29 21h22L40 13 29 21Z" fill="#F2A93B"/>
+  <path d="M40 22v15m0-15-7 7m7-7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="98" y="50" fill="#fff" font-family="Poppins,Inter,Arial,sans-serif" font-size="34" font-weight="700">Aarohan</text>
+  <text x="98" y="76" fill="#D4DFEA" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3">ACADEMY</text>
+</svg>
