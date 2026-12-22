@@ -168,3 +168,53 @@ if (document.body.dataset.page === "home") {
     </article>`).join("");
   grid.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 }
+
+function initializeTestimonialSlider() {
+  const slider = document.querySelector("[data-testimonial-slider]");
+  if (!slider) return;
+  const slides = [...slider.querySelectorAll(".testimonial-slide")];
+  const dots = [...slider.querySelectorAll("[data-testimonial-dot]")];
+  const previous = slider.querySelector("[data-testimonial-prev]");
+  const next = slider.querySelector("[data-testimonial-next]");
+  if (!slides.length) return;
+  let current = 0;
+
+  const show = index => {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => {
+      const active = slideIndex === current;
+      slide.classList.toggle("active", active);
+      slide.setAttribute("aria-hidden", String(!active));
+    });
+    dots.forEach((dot, dotIndex) => {
+      const active = dotIndex === current;
+      dot.classList.toggle("active", active);
+      dot.setAttribute("aria-selected", String(active));
+    });
+  };
+
+  previous?.addEventListener("click", () => show(current - 1));
+  next?.addEventListener("click", () => show(current + 1));
+  dots.forEach(dot => dot.addEventListener("click", () => show(Number(dot.dataset.testimonialDot))));
+  slider.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft") show(current - 1);
+    if (event.key === "ArrowRight") show(current + 1);
+  });
+  show(0);
+}
+
+initializeTestimonialSlider();
+
+function addStickyWhatsApp() {
+  if (document.querySelector(".whatsapp-float")) return;
+  const link = document.createElement("a");
+  link.className = "whatsapp-float";
+  link.href = "https://wa.me/919876543210";
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.setAttribute("aria-label", "Contact Aarohan Academy on WhatsApp");
+  link.innerHTML = `<span aria-hidden="true">W</span><b class="whatsapp-label">WhatsApp</b>`;
+  document.body.append(link);
+}
+
+addStickyWhatsApp();
